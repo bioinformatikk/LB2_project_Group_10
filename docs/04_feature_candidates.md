@@ -2,7 +2,7 @@
 
 ## Scope
 
-We extended the course's 20 composition features and two hydropathy summaries with nine sequence-only descriptors, giving 31 features in [notebook section 2](../notebooks/04_svm_method.ipynb). The group executed the complete extractor on 8,146 training proteins and obtained 31 columns with no missing values. Five outer CV rounds were completed; result reporting is in progress.
+The canonical [SVM notebook](../notebooks/04_svm_method.ipynb) uses 31 sequence descriptors plus one supervised PSWM score, giving 32 candidate features. The sequence descriptors extend the course's 20 composition features and two hydropathy summaries with nine additional descriptors. Their definitions are unchanged. The executed 32-feature nested CV and saved exports are reused from the existing experiment; the previous [31-feature baseline](../notebooks/experiments/04_svm_31/04_svm_31.ipynb) is archived separately.
 
 The hydropathy descriptors reuse the Kyte–Doolittle (KD) profile over the first 40 residues, with complete windows of 5 positions. We listed the slide-proposed categories first (charge and the two propensity scales), followed by our four additional sequence descriptors. All specific implementations were documented with their sources. The definitions below follow their order in the extractor.
 
@@ -68,8 +68,16 @@ The [supplementary exploration](../notebooks/04_feature_exploration.ipynb) cover
 
 **Limitations:** our symmetric residue set and equal weights simplify the different positional preferences and additional constraints described in the literature. A score of 1 means two matches to our set, not a cleavage probability or a confirmed site; chance matches are possible. The score uses no annotated `cleavage_pos`, learned motif or PSWM from 03.
 
+### 8. Training-fitted PSWM score
+
+**Definition:** `pswm_score` is the maximum natural-log-odds sum over complete 15-residue windows within the first 90 sequence residues. The matrix uses positive training contexts at −13…−1,+1,+2, pseudocount 1 and the fixed SwissProt background from [03](../notebooks/03_von_heijne_method.ipynb). Unknown residues contribute zero without shifting positions. It is a continuous score, not a thresholded prediction or a cleavage probability.
+
+**Fitting:** a separate matrix is learned from positives in each fitting subset, before RF ranking and scaling: three folds for 04 inner selection, four for outer refits, four for 05 final selection, and all five for the final model. Validation, test and benchmark proteins contribute only sequences when scored. Sequence-only n-based caches exclude this supervised feature. Matrices and fitting contexts are exported for each fit; the final predictor bundle also stores its matrix and scoring length.
+
+**Limitations:** fitting uses annotated training cleavage sites. Training features are scores from their fitting matrix; held-out folds evaluate the complete supervised transformation and classifier. The score is related to the von Heijne method, so the two predictors are not independent sources of evidence. The 90-residue scan and inclusion of this feature are project choices.
+
 ## Evaluation
 
-We chose the regions, threshold, residue sets and score weights before model evaluation and kept them fixed. They are not extra grid dimensions. With D = 31, the existing grid gives k = 8, 16 and 31; C and gamma-factor choices are unchanged.
+The original sequence regions, thresholds, residue sets and score weights remain fixed. With D = 32, the unchanged 27-candidate search uses k = 8, 16, 32; C = 1, 4, 16; gamma = 0.5/k, 1/k, 2/k. Feature ranking, scaling and parameter selection remain within the current fitting subset, alongside PSWM estimation.
 
-Feature ranking, scaling and parameter selection remain inside the current training subset. Any later comparison of feature sets or tuning of these definitions must use inner validation. The benchmarking split remains reserved, and no performance improvement is claimed before evaluation.
+Nested CV in 04 evaluates this procedure; final selection in 05 uses training folds only. The 32-feature variant was adopted after benchmark inspection, so the comparison informing its promotion is exploratory. Benchmarking and error analyses do not select further features, parameters or thresholds. Canonical 05 is executed with saved final-model and benchmark exports; historical 31-feature results remain separate.

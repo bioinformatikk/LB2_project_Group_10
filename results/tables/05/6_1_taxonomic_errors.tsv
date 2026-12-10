@@ -3,10 +3,10 @@ kingdom	Von Heijne	Fungi		495	23	5	6	0.010101010101010102	0.2608695652173913
 kingdom	Von Heijne	Metazoa		927	166	46	51	0.04962243797195254	0.3072289156626506
 kingdom	Von Heijne	Other		41	5	2	1	0.04878048780487805	0.2
 kingdom	Von Heijne	Viridiplantae		354	27	16	7	0.04519774011299435	0.25925925925925924
-kingdom	SVM	Fungi		495	23	2	5	0.00404040404040404	0.21739130434782608
-kingdom	SVM	Metazoa		927	166	20	16	0.021574973031283712	0.0963855421686747
-kingdom	SVM	Other		41	5	1	1	0.024390243902439025	0.2
-kingdom	SVM	Viridiplantae		354	27	3	3	0.00847457627118644	0.1111111111111111
+kingdom	SVM + PSWM	Fungi		495	23	2	3	0.00404040404040404	0.13043478260869565
+kingdom	SVM + PSWM	Metazoa		927	166	13	19	0.014023732470334413	0.1144578313253012
+kingdom	SVM + PSWM	Other		41	5	2	1	0.04878048780487805	0.2
+kingdom	SVM + PSWM	Viridiplantae		354	27	2	1	0.005649717514124294	0.037037037037037035
 organism	Von Heijne	Fungi	Arthrobotrys flagrans	1	0	0	0	0.0	
 organism	Von Heijne	Fungi	Aspergillus fumigatus (strain ATCC MYA-4609 / CBS 101355 / FGSC A1100 / Af293)	1	0	0	0	0.0	
 organism	Von Heijne	Fungi	Aspergillus fumigatus (strain CBS 144.89 / FGSC A1163 / CEA10)	0	1	0	0		0.0
@@ -154,150 +154,150 @@ organism	Von Heijne	Viridiplantae	Solanum tuberosum	3	1	0	0	0.0	0.0
 organism	Von Heijne	Viridiplantae	Spinacia oleracea	13	0	1	0	0.07692307692307693	
 organism	Von Heijne	Viridiplantae	Viscum album	0	1	0	0		0.0
 organism	Von Heijne	Viridiplantae	Zea mays	3	1	0	0	0.0	0.0
-organism	SVM	Fungi	Arthrobotrys flagrans	1	0	0	0	0.0	
-organism	SVM	Fungi	Aspergillus fumigatus (strain ATCC MYA-4609 / CBS 101355 / FGSC A1100 / Af293)	1	0	0	0	0.0	
-organism	SVM	Fungi	Aspergillus fumigatus (strain CBS 144.89 / FGSC A1163 / CEA10)	0	1	0	0		0.0
-organism	SVM	Fungi	Aspergillus kawachii (strain NBRC 4308)	0	2	0	0		0.0
-organism	SVM	Fungi	Aspergillus niger	0	1	0	0		0.0
-organism	SVM	Fungi	Aspergillus oryzae (strain ATCC 42149 / RIB 40)	0	2	0	1		0.5
-organism	SVM	Fungi	Aspergillus restrictus	0	1	0	0		0.0
-organism	SVM	Fungi	Candida albicans	1	0	0	0	0.0	
-organism	SVM	Fungi	Candida albicans (strain SC5314 / ATCC MYA-2876)	5	0	0	0	0.0	
-organism	SVM	Fungi	Candida parapsilosis (strain CDC 317 / ATCC MYA-4646)	1	0	0	0	0.0	
-organism	SVM	Fungi	Candidozyma auris	1	0	0	0	0.0	
-organism	SVM	Fungi	Ceratocystis fimbriata f. sp. platani	0	1	0	1		1.0
-organism	SVM	Fungi	Colletotrichum lindemuthianum	0	1	0	1		1.0
-organism	SVM	Fungi	Cryptococcus neoformans (strain H99 / ATCC 208821 / CBS 10515 / FGSC 9487)	2	0	0	0	0.0	
-organism	SVM	Fungi	Emericella nidulans (strain FGSC A4 / ATCC 38163 / CBS 112.46 / NRRL 194 / M139)	6	2	0	0	0.0	0.0
-organism	SVM	Fungi	Encephalitozoon cuniculi (strain GB-M1)	0	1	0	1		1.0
-organism	SVM	Fungi	Fusarium solani subsp. phaseoli	0	1	0	0		0.0
-organism	SVM	Fungi	Komagataella pastoris	1	0	0	0	0.0	
-organism	SVM	Fungi	Metarhizium robertsii (strain ARSEF 23 / ATCC MYA-3075)	2	0	0	0	0.0	
-organism	SVM	Fungi	Mycosarcoma maydis	2	0	0	0	0.0	
-organism	SVM	Fungi	Neurospora crassa (strain ATCC 24698 / 74-OR23-1A / CBS 708.71 / DSM 1257 / FGSC 987)	9	0	0	0	0.0	
-organism	SVM	Fungi	Nosema bombycis (strain CQ1 / CVCC 102059)	0	1	0	0		0.0
-organism	SVM	Fungi	Penicillium expansum	2	0	0	0	0.0	
-organism	SVM	Fungi	Penicillium rubens (strain ATCC 28089 / DSM 1075 / NRRL 1951 / Wisconsin 54-1255)	3	0	0	0	0.0	
-organism	SVM	Fungi	Saccharomyces cerevisiae (strain ATCC 204508 / S288c)	321	3	2	0	0.006230529595015576	0.0
-organism	SVM	Fungi	Schizosaccharomyces pombe (strain 972 / ATCC 24843)	135	2	0	0	0.0	0.0
-organism	SVM	Fungi	Talaromyces funiculosus	0	1	0	1		1.0
-organism	SVM	Fungi	Trametes coccinea (strain BRFM310)	0	1	0	0		0.0
-organism	SVM	Fungi	Trichoderma reesei	0	1	0	0		0.0
-organism	SVM	Fungi	Typhula ishikariensis	0	1	0	0		0.0
-organism	SVM	Fungi	Yarrowia lipolytica (strain CLIB 122 / E 150)	2	0	0	0	0.0	
-organism	SVM	Metazoa	Acanthaster planci	0	1	0	0		0.0
-organism	SVM	Metazoa	Acanthoscurria gomesiana	0	1	0	0		0.0
-organism	SVM	Metazoa	Aedes aegypti	0	1	0	0		0.0
-organism	SVM	Metazoa	Aedes albopictus	0	1	0	0		0.0
-organism	SVM	Metazoa	Ampulex compressa	0	1	0	0		0.0
-organism	SVM	Metazoa	Anguilla anguilla	0	1	0	0		0.0
-organism	SVM	Metazoa	Anopheles gambiae	0	1	0	0		0.0
-organism	SVM	Metazoa	Apis mellifera	0	2	0	1		0.5
-organism	SVM	Metazoa	Aplysia californica	0	1	0	1		1.0
-organism	SVM	Metazoa	Bombyx mori	1	1	0	0	0.0	0.0
-organism	SVM	Metazoa	Bos taurus	14	7	0	1	0.0	0.14285714285714285
-organism	SVM	Metazoa	Caenorhabditis elegans	58	0	1	0	0.017241379310344827	
-organism	SVM	Metazoa	Cavia porcellus	1	1	0	0	0.0	0.0
-organism	SVM	Metazoa	Chironomus thummi thummi	0	1	0	0		0.0
-organism	SVM	Metazoa	Conus purpurascens	0	1	0	0		0.0
-organism	SVM	Metazoa	Conus virgo	0	1	0	0		0.0
-organism	SVM	Metazoa	Cotesia rubecula	0	1	0	0		0.0
-organism	SVM	Metazoa	Coturnix japonica	0	1	0	0		0.0
-organism	SVM	Metazoa	Danio rerio	1	0	0	0	0.0	
-organism	SVM	Metazoa	Doratifera vulnerans	0	1	0	0		0.0
-organism	SVM	Metazoa	Drosophila melanogaster	65	4	0	0	0.0	0.0
-organism	SVM	Metazoa	Eratigena agrestis	0	1	0	0		0.0
-organism	SVM	Metazoa	Galleria mellonella	0	1	0	0		0.0
-organism	SVM	Metazoa	Gallus gallus	2	4	0	1	0.0	0.25
-organism	SVM	Metazoa	Gastrophysa atrocyanea	0	1	0	0		0.0
-organism	SVM	Metazoa	Gloydius blomhoffii	0	1	0	0		0.0
-organism	SVM	Metazoa	Holotrichia diomphalia	0	1	0	0		0.0
-organism	SVM	Metazoa	Homo sapiens	490	63	10	6	0.02040816326530612	0.09523809523809523
-organism	SVM	Metazoa	Hyalophora cecropia	0	1	0	0		0.0
-organism	SVM	Metazoa	Hyas araneus	0	1	0	0		0.0
-organism	SVM	Metazoa	Limulus polyphemus	0	1	0	0		0.0
-organism	SVM	Metazoa	Manduca sexta	0	2	0	0		0.0
-organism	SVM	Metazoa	Megabalanus rosa	0	1	0	0		0.0
-organism	SVM	Metazoa	Monoplex parthenopeus	0	1	0	0		0.0
-organism	SVM	Metazoa	Mus musculus	222	14	5	2	0.02252252252252252	0.14285714285714285
-organism	SVM	Metazoa	Octopus vulgaris	1	0	0	0	0.0	
-organism	SVM	Metazoa	Olivierus martensii	0	1	0	0		0.0
-organism	SVM	Metazoa	Ophiophagus hannah	0	3	0	1		0.3333333333333333
-organism	SVM	Metazoa	Oreochromis mossambicus	0	1	0	1		1.0
-organism	SVM	Metazoa	Oryctolagus cuniculus	2	4	0	0	0.0	0.0
-organism	SVM	Metazoa	Ovis aries	0	1	0	0		0.0
-organism	SVM	Metazoa	Pan troglodytes	1	0	0	0	0.0	
-organism	SVM	Metazoa	Paralithodes camtschaticus	0	1	0	0		0.0
-organism	SVM	Metazoa	Penaeus merguiensis	0	1	0	0		0.0
-organism	SVM	Metazoa	Phlebotomus duboscqi	0	1	0	0		0.0
-organism	SVM	Metazoa	Pimpla hypochondriaca	0	1	0	0		0.0
-organism	SVM	Metazoa	Pinctada fucata	0	1	0	0		0.0
-organism	SVM	Metazoa	Pomacea canaliculata	0	1	0	0		0.0
-organism	SVM	Metazoa	Protophormia terraenovae	0	1	0	0		0.0
-organism	SVM	Metazoa	Pseudopleuronectes americanus	0	1	0	0		0.0
-organism	SVM	Metazoa	Rattus norvegicus	55	15	4	1	0.07272727272727272	0.06666666666666667
-organism	SVM	Metazoa	Rhipicephalus sanguineus	0	1	0	0		0.0
-organism	SVM	Metazoa	Rhodnius prolixus	0	1	0	0		0.0
-organism	SVM	Metazoa	Salmo salar	0	1	0	0		0.0
-organism	SVM	Metazoa	Schistosoma mansoni	1	0	0	0	0.0	
-organism	SVM	Metazoa	Scolopendra mutilans	0	2	0	0		0.0
-organism	SVM	Metazoa	Scyliorhinus canicula	2	0	0	0	0.0	
-organism	SVM	Metazoa	Scylla serrata	0	1	0	0		0.0
-organism	SVM	Metazoa	Sus scrofa	2	3	0	0	0.0	0.0
-organism	SVM	Metazoa	Tachypleus tridentatus	0	1	0	0		0.0
-organism	SVM	Metazoa	Vespula pensylvanica	0	1	0	1		1.0
-organism	SVM	Metazoa	Xenopus laevis	9	0	0	0	0.0	
-organism	SVM	Other	Badhamia polycephala	1	0	0	0	0.0	
-organism	SVM	Other	Crithidia fasciculata	1	0	0	0	0.0	
-organism	SVM	Other	Cyanidium caldarium	0	1	0	0		0.0
-organism	SVM	Other	Dictyostelium discoideum	17	2	0	0	0.0	0.0
-organism	SVM	Other	Euglena gracilis	1	0	0	0	0.0	
-organism	SVM	Other	Galdieria sulphuraria	1	0	0	0	0.0	
-organism	SVM	Other	Hematodinium sp	1	0	0	0	0.0	
-organism	SVM	Other	Leishmania infantum	1	0	0	0	0.0	
-organism	SVM	Other	Leishmania major	1	0	0	0	0.0	
-organism	SVM	Other	Phytophthora cryptogea	0	1	0	1		1.0
-organism	SVM	Other	Plasmodium berghei (strain Anka)	2	0	0	0	0.0	
-organism	SVM	Other	Plasmodium falciparum (isolate 3D7)	5	0	0	0	0.0	
-organism	SVM	Other	Plasmodium falciparum (isolate NF54)	1	0	0	0	0.0	
-organism	SVM	Other	Rhodomonas sp. (strain CS 24)	1	0	1	0	1.0	
-organism	SVM	Other	Sterkiella nova	1	0	0	0	0.0	
-organism	SVM	Other	Tetrahymena thermophila (strain SB210)	1	0	0	0	0.0	
-organism	SVM	Other	Toxoplasma gondii (strain ATCC 50611 / Me49)	1	0	0	0	0.0	
-organism	SVM	Other	Trypanosoma brucei brucei	2	1	0	0	0.0	0.0
-organism	SVM	Other	Trypanosoma brucei brucei (strain 927/4 GUTat10.1)	3	0	0	0	0.0	
-organism	SVM	Viridiplantae	Actinidia chinensis var. chinensis	0	1	0	0		0.0
-organism	SVM	Viridiplantae	Arabidopsis thaliana	286	2	3	0	0.01048951048951049	0.0
-organism	SVM	Viridiplantae	Avena sativa	0	2	0	0		0.0
-organism	SVM	Viridiplantae	Catharanthus roseus	2	0	0	0	0.0	
-organism	SVM	Viridiplantae	Chamaecyparis obtusa	0	1	0	0		0.0
-organism	SVM	Viridiplantae	Chlamydomonas reinhardtii	7	0	0	0	0.0	
-organism	SVM	Viridiplantae	Coffea arabica	0	1	0	1		1.0
-organism	SVM	Viridiplantae	Colocasia esculenta	1	0	0	0	0.0	
-organism	SVM	Viridiplantae	Crocus sativus	1	0	0	0	0.0	
-organism	SVM	Viridiplantae	Cucumis sativus	1	0	0	0	0.0	
-organism	SVM	Viridiplantae	Cucurbita maxima	0	1	0	0		0.0
-organism	SVM	Viridiplantae	Daucus carota	0	1	0	0		0.0
-organism	SVM	Viridiplantae	Dunaliella salina	1	0	0	0	0.0	
-organism	SVM	Viridiplantae	Glycine max	1	1	0	0	0.0	0.0
-organism	SVM	Viridiplantae	Heliotropium indicum	0	1	0	0		0.0
-organism	SVM	Viridiplantae	Hordeum vulgare	0	2	0	0		0.0
-organism	SVM	Viridiplantae	Juglans nigra	0	1	0	0		0.0
-organism	SVM	Viridiplantae	Juniperus virginiana	0	1	0	0		0.0
-organism	SVM	Viridiplantae	Marchantia polymorpha	1	0	0	0	0.0	
-organism	SVM	Viridiplantae	Mirabilis jalapa	0	1	0	1		1.0
-organism	SVM	Viridiplantae	Momordica charantia	0	1	0	0		0.0
-organism	SVM	Viridiplantae	Nicotiana tabacum	5	0	0	0	0.0	
-organism	SVM	Viridiplantae	Oryza sativa subsp. japonica	24	1	0	0	0.0	0.0
-organism	SVM	Viridiplantae	Papaver rhoeas	0	1	0	0		0.0
-organism	SVM	Viridiplantae	Petunia hybrida	1	0	0	0	0.0	
-organism	SVM	Viridiplantae	Pisum sativum	3	1	0	0	0.0	0.0
-organism	SVM	Viridiplantae	Populus euphratica	1	0	0	0	0.0	
-organism	SVM	Viridiplantae	Pyrus pyrifolia	0	1	0	0		0.0
-organism	SVM	Viridiplantae	Raphanus sativus	0	1	0	0		0.0
-organism	SVM	Viridiplantae	Scutellaria baicalensis	0	1	0	1		1.0
-organism	SVM	Viridiplantae	Solanum lycopersicum	0	1	0	0		0.0
-organism	SVM	Viridiplantae	Solanum tuberosum	3	1	0	0	0.0	0.0
-organism	SVM	Viridiplantae	Spinacia oleracea	13	0	0	0	0.0	
-organism	SVM	Viridiplantae	Viscum album	0	1	0	0		0.0
-organism	SVM	Viridiplantae	Zea mays	3	1	0	0	0.0	0.0
+organism	SVM + PSWM	Fungi	Arthrobotrys flagrans	1	0	0	0	0.0	
+organism	SVM + PSWM	Fungi	Aspergillus fumigatus (strain ATCC MYA-4609 / CBS 101355 / FGSC A1100 / Af293)	1	0	0	0	0.0	
+organism	SVM + PSWM	Fungi	Aspergillus fumigatus (strain CBS 144.89 / FGSC A1163 / CEA10)	0	1	0	0		0.0
+organism	SVM + PSWM	Fungi	Aspergillus kawachii (strain NBRC 4308)	0	2	0	0		0.0
+organism	SVM + PSWM	Fungi	Aspergillus niger	0	1	0	0		0.0
+organism	SVM + PSWM	Fungi	Aspergillus oryzae (strain ATCC 42149 / RIB 40)	0	2	0	1		0.5
+organism	SVM + PSWM	Fungi	Aspergillus restrictus	0	1	0	0		0.0
+organism	SVM + PSWM	Fungi	Candida albicans	1	0	0	0	0.0	
+organism	SVM + PSWM	Fungi	Candida albicans (strain SC5314 / ATCC MYA-2876)	5	0	0	0	0.0	
+organism	SVM + PSWM	Fungi	Candida parapsilosis (strain CDC 317 / ATCC MYA-4646)	1	0	0	0	0.0	
+organism	SVM + PSWM	Fungi	Candidozyma auris	1	0	0	0	0.0	
+organism	SVM + PSWM	Fungi	Ceratocystis fimbriata f. sp. platani	0	1	0	1		1.0
+organism	SVM + PSWM	Fungi	Colletotrichum lindemuthianum	0	1	0	0		0.0
+organism	SVM + PSWM	Fungi	Cryptococcus neoformans (strain H99 / ATCC 208821 / CBS 10515 / FGSC 9487)	2	0	0	0	0.0	
+organism	SVM + PSWM	Fungi	Emericella nidulans (strain FGSC A4 / ATCC 38163 / CBS 112.46 / NRRL 194 / M139)	6	2	0	0	0.0	0.0
+organism	SVM + PSWM	Fungi	Encephalitozoon cuniculi (strain GB-M1)	0	1	0	1		1.0
+organism	SVM + PSWM	Fungi	Fusarium solani subsp. phaseoli	0	1	0	0		0.0
+organism	SVM + PSWM	Fungi	Komagataella pastoris	1	0	0	0	0.0	
+organism	SVM + PSWM	Fungi	Metarhizium robertsii (strain ARSEF 23 / ATCC MYA-3075)	2	0	0	0	0.0	
+organism	SVM + PSWM	Fungi	Mycosarcoma maydis	2	0	0	0	0.0	
+organism	SVM + PSWM	Fungi	Neurospora crassa (strain ATCC 24698 / 74-OR23-1A / CBS 708.71 / DSM 1257 / FGSC 987)	9	0	0	0	0.0	
+organism	SVM + PSWM	Fungi	Nosema bombycis (strain CQ1 / CVCC 102059)	0	1	0	0		0.0
+organism	SVM + PSWM	Fungi	Penicillium expansum	2	0	0	0	0.0	
+organism	SVM + PSWM	Fungi	Penicillium rubens (strain ATCC 28089 / DSM 1075 / NRRL 1951 / Wisconsin 54-1255)	3	0	0	0	0.0	
+organism	SVM + PSWM	Fungi	Saccharomyces cerevisiae (strain ATCC 204508 / S288c)	321	3	2	0	0.006230529595015576	0.0
+organism	SVM + PSWM	Fungi	Schizosaccharomyces pombe (strain 972 / ATCC 24843)	135	2	0	0	0.0	0.0
+organism	SVM + PSWM	Fungi	Talaromyces funiculosus	0	1	0	0		0.0
+organism	SVM + PSWM	Fungi	Trametes coccinea (strain BRFM310)	0	1	0	0		0.0
+organism	SVM + PSWM	Fungi	Trichoderma reesei	0	1	0	0		0.0
+organism	SVM + PSWM	Fungi	Typhula ishikariensis	0	1	0	0		0.0
+organism	SVM + PSWM	Fungi	Yarrowia lipolytica (strain CLIB 122 / E 150)	2	0	0	0	0.0	
+organism	SVM + PSWM	Metazoa	Acanthaster planci	0	1	0	0		0.0
+organism	SVM + PSWM	Metazoa	Acanthoscurria gomesiana	0	1	0	0		0.0
+organism	SVM + PSWM	Metazoa	Aedes aegypti	0	1	0	0		0.0
+organism	SVM + PSWM	Metazoa	Aedes albopictus	0	1	0	0		0.0
+organism	SVM + PSWM	Metazoa	Ampulex compressa	0	1	0	0		0.0
+organism	SVM + PSWM	Metazoa	Anguilla anguilla	0	1	0	0		0.0
+organism	SVM + PSWM	Metazoa	Anopheles gambiae	0	1	0	0		0.0
+organism	SVM + PSWM	Metazoa	Apis mellifera	0	2	0	1		0.5
+organism	SVM + PSWM	Metazoa	Aplysia californica	0	1	0	1		1.0
+organism	SVM + PSWM	Metazoa	Bombyx mori	1	1	0	0	0.0	0.0
+organism	SVM + PSWM	Metazoa	Bos taurus	14	7	0	1	0.0	0.14285714285714285
+organism	SVM + PSWM	Metazoa	Caenorhabditis elegans	58	0	1	0	0.017241379310344827	
+organism	SVM + PSWM	Metazoa	Cavia porcellus	1	1	0	0	0.0	0.0
+organism	SVM + PSWM	Metazoa	Chironomus thummi thummi	0	1	0	0		0.0
+organism	SVM + PSWM	Metazoa	Conus purpurascens	0	1	0	0		0.0
+organism	SVM + PSWM	Metazoa	Conus virgo	0	1	0	0		0.0
+organism	SVM + PSWM	Metazoa	Cotesia rubecula	0	1	0	0		0.0
+organism	SVM + PSWM	Metazoa	Coturnix japonica	0	1	0	0		0.0
+organism	SVM + PSWM	Metazoa	Danio rerio	1	0	0	0	0.0	
+organism	SVM + PSWM	Metazoa	Doratifera vulnerans	0	1	0	0		0.0
+organism	SVM + PSWM	Metazoa	Drosophila melanogaster	65	4	0	1	0.0	0.25
+organism	SVM + PSWM	Metazoa	Eratigena agrestis	0	1	0	0		0.0
+organism	SVM + PSWM	Metazoa	Galleria mellonella	0	1	0	0		0.0
+organism	SVM + PSWM	Metazoa	Gallus gallus	2	4	0	1	0.0	0.25
+organism	SVM + PSWM	Metazoa	Gastrophysa atrocyanea	0	1	0	0		0.0
+organism	SVM + PSWM	Metazoa	Gloydius blomhoffii	0	1	0	0		0.0
+organism	SVM + PSWM	Metazoa	Holotrichia diomphalia	0	1	0	0		0.0
+organism	SVM + PSWM	Metazoa	Homo sapiens	490	63	4	8	0.00816326530612245	0.12698412698412698
+organism	SVM + PSWM	Metazoa	Hyalophora cecropia	0	1	0	0		0.0
+organism	SVM + PSWM	Metazoa	Hyas araneus	0	1	0	0		0.0
+organism	SVM + PSWM	Metazoa	Limulus polyphemus	0	1	0	0		0.0
+organism	SVM + PSWM	Metazoa	Manduca sexta	0	2	0	0		0.0
+organism	SVM + PSWM	Metazoa	Megabalanus rosa	0	1	0	0		0.0
+organism	SVM + PSWM	Metazoa	Monoplex parthenopeus	0	1	0	0		0.0
+organism	SVM + PSWM	Metazoa	Mus musculus	222	14	6	2	0.02702702702702703	0.14285714285714285
+organism	SVM + PSWM	Metazoa	Octopus vulgaris	1	0	0	0	0.0	
+organism	SVM + PSWM	Metazoa	Olivierus martensii	0	1	0	0		0.0
+organism	SVM + PSWM	Metazoa	Ophiophagus hannah	0	3	0	1		0.3333333333333333
+organism	SVM + PSWM	Metazoa	Oreochromis mossambicus	0	1	0	1		1.0
+organism	SVM + PSWM	Metazoa	Oryctolagus cuniculus	2	4	0	0	0.0	0.0
+organism	SVM + PSWM	Metazoa	Ovis aries	0	1	0	0		0.0
+organism	SVM + PSWM	Metazoa	Pan troglodytes	1	0	0	0	0.0	
+organism	SVM + PSWM	Metazoa	Paralithodes camtschaticus	0	1	0	0		0.0
+organism	SVM + PSWM	Metazoa	Penaeus merguiensis	0	1	0	0		0.0
+organism	SVM + PSWM	Metazoa	Phlebotomus duboscqi	0	1	0	0		0.0
+organism	SVM + PSWM	Metazoa	Pimpla hypochondriaca	0	1	0	0		0.0
+organism	SVM + PSWM	Metazoa	Pinctada fucata	0	1	0	0		0.0
+organism	SVM + PSWM	Metazoa	Pomacea canaliculata	0	1	0	0		0.0
+organism	SVM + PSWM	Metazoa	Protophormia terraenovae	0	1	0	0		0.0
+organism	SVM + PSWM	Metazoa	Pseudopleuronectes americanus	0	1	0	0		0.0
+organism	SVM + PSWM	Metazoa	Rattus norvegicus	55	15	2	1	0.03636363636363636	0.06666666666666667
+organism	SVM + PSWM	Metazoa	Rhipicephalus sanguineus	0	1	0	0		0.0
+organism	SVM + PSWM	Metazoa	Rhodnius prolixus	0	1	0	0		0.0
+organism	SVM + PSWM	Metazoa	Salmo salar	0	1	0	0		0.0
+organism	SVM + PSWM	Metazoa	Schistosoma mansoni	1	0	0	0	0.0	
+organism	SVM + PSWM	Metazoa	Scolopendra mutilans	0	2	0	0		0.0
+organism	SVM + PSWM	Metazoa	Scyliorhinus canicula	2	0	0	0	0.0	
+organism	SVM + PSWM	Metazoa	Scylla serrata	0	1	0	0		0.0
+organism	SVM + PSWM	Metazoa	Sus scrofa	2	3	0	0	0.0	0.0
+organism	SVM + PSWM	Metazoa	Tachypleus tridentatus	0	1	0	0		0.0
+organism	SVM + PSWM	Metazoa	Vespula pensylvanica	0	1	0	1		1.0
+organism	SVM + PSWM	Metazoa	Xenopus laevis	9	0	0	0	0.0	
+organism	SVM + PSWM	Other	Badhamia polycephala	1	0	0	0	0.0	
+organism	SVM + PSWM	Other	Crithidia fasciculata	1	0	0	0	0.0	
+organism	SVM + PSWM	Other	Cyanidium caldarium	0	1	0	0		0.0
+organism	SVM + PSWM	Other	Dictyostelium discoideum	17	2	0	0	0.0	0.0
+organism	SVM + PSWM	Other	Euglena gracilis	1	0	1	0	1.0	
+organism	SVM + PSWM	Other	Galdieria sulphuraria	1	0	0	0	0.0	
+organism	SVM + PSWM	Other	Hematodinium sp	1	0	0	0	0.0	
+organism	SVM + PSWM	Other	Leishmania infantum	1	0	0	0	0.0	
+organism	SVM + PSWM	Other	Leishmania major	1	0	0	0	0.0	
+organism	SVM + PSWM	Other	Phytophthora cryptogea	0	1	0	1		1.0
+organism	SVM + PSWM	Other	Plasmodium berghei (strain Anka)	2	0	0	0	0.0	
+organism	SVM + PSWM	Other	Plasmodium falciparum (isolate 3D7)	5	0	0	0	0.0	
+organism	SVM + PSWM	Other	Plasmodium falciparum (isolate NF54)	1	0	0	0	0.0	
+organism	SVM + PSWM	Other	Rhodomonas sp. (strain CS 24)	1	0	1	0	1.0	
+organism	SVM + PSWM	Other	Sterkiella nova	1	0	0	0	0.0	
+organism	SVM + PSWM	Other	Tetrahymena thermophila (strain SB210)	1	0	0	0	0.0	
+organism	SVM + PSWM	Other	Toxoplasma gondii (strain ATCC 50611 / Me49)	1	0	0	0	0.0	
+organism	SVM + PSWM	Other	Trypanosoma brucei brucei	2	1	0	0	0.0	0.0
+organism	SVM + PSWM	Other	Trypanosoma brucei brucei (strain 927/4 GUTat10.1)	3	0	0	0	0.0	
+organism	SVM + PSWM	Viridiplantae	Actinidia chinensis var. chinensis	0	1	0	0		0.0
+organism	SVM + PSWM	Viridiplantae	Arabidopsis thaliana	286	2	1	0	0.0034965034965034965	0.0
+organism	SVM + PSWM	Viridiplantae	Avena sativa	0	2	0	0		0.0
+organism	SVM + PSWM	Viridiplantae	Catharanthus roseus	2	0	0	0	0.0	
+organism	SVM + PSWM	Viridiplantae	Chamaecyparis obtusa	0	1	0	0		0.0
+organism	SVM + PSWM	Viridiplantae	Chlamydomonas reinhardtii	7	0	0	0	0.0	
+organism	SVM + PSWM	Viridiplantae	Coffea arabica	0	1	0	1		1.0
+organism	SVM + PSWM	Viridiplantae	Colocasia esculenta	1	0	0	0	0.0	
+organism	SVM + PSWM	Viridiplantae	Crocus sativus	1	0	0	0	0.0	
+organism	SVM + PSWM	Viridiplantae	Cucumis sativus	1	0	0	0	0.0	
+organism	SVM + PSWM	Viridiplantae	Cucurbita maxima	0	1	0	0		0.0
+organism	SVM + PSWM	Viridiplantae	Daucus carota	0	1	0	0		0.0
+organism	SVM + PSWM	Viridiplantae	Dunaliella salina	1	0	0	0	0.0	
+organism	SVM + PSWM	Viridiplantae	Glycine max	1	1	0	0	0.0	0.0
+organism	SVM + PSWM	Viridiplantae	Heliotropium indicum	0	1	0	0		0.0
+organism	SVM + PSWM	Viridiplantae	Hordeum vulgare	0	2	0	0		0.0
+organism	SVM + PSWM	Viridiplantae	Juglans nigra	0	1	0	0		0.0
+organism	SVM + PSWM	Viridiplantae	Juniperus virginiana	0	1	0	0		0.0
+organism	SVM + PSWM	Viridiplantae	Marchantia polymorpha	1	0	0	0	0.0	
+organism	SVM + PSWM	Viridiplantae	Mirabilis jalapa	0	1	0	0		0.0
+organism	SVM + PSWM	Viridiplantae	Momordica charantia	0	1	0	0		0.0
+organism	SVM + PSWM	Viridiplantae	Nicotiana tabacum	5	0	0	0	0.0	
+organism	SVM + PSWM	Viridiplantae	Oryza sativa subsp. japonica	24	1	1	0	0.041666666666666664	0.0
+organism	SVM + PSWM	Viridiplantae	Papaver rhoeas	0	1	0	0		0.0
+organism	SVM + PSWM	Viridiplantae	Petunia hybrida	1	0	0	0	0.0	
+organism	SVM + PSWM	Viridiplantae	Pisum sativum	3	1	0	0	0.0	0.0
+organism	SVM + PSWM	Viridiplantae	Populus euphratica	1	0	0	0	0.0	
+organism	SVM + PSWM	Viridiplantae	Pyrus pyrifolia	0	1	0	0		0.0
+organism	SVM + PSWM	Viridiplantae	Raphanus sativus	0	1	0	0		0.0
+organism	SVM + PSWM	Viridiplantae	Scutellaria baicalensis	0	1	0	0		0.0
+organism	SVM + PSWM	Viridiplantae	Solanum lycopersicum	0	1	0	0		0.0
+organism	SVM + PSWM	Viridiplantae	Solanum tuberosum	3	1	0	0	0.0	0.0
+organism	SVM + PSWM	Viridiplantae	Spinacia oleracea	13	0	0	0	0.0	
+organism	SVM + PSWM	Viridiplantae	Viscum album	0	1	0	0		0.0
+organism	SVM + PSWM	Viridiplantae	Zea mays	3	1	0	0	0.0	0.0
