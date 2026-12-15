@@ -15,7 +15,7 @@ The project asks whether information about cleavage-site sequence preferences he
 
 ## Reading the evidence
 
-The tables in the submitted report and supplement can be checked against the following records.
+The tables in the [submitted manuscript (PDF)](../manuscript/LB2_Group10_manuscript.pdf) and [supplementary material (PDF)](../manuscript/LB2_Group10_supplementary.pdf) can be checked against the following records.
 
 | Evidence | Repository source |
 |---|---|

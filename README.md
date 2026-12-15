@@ -4,7 +4,7 @@
 
 Hector Eduardo Parga Najera, Fatemeh Bayat, Naveen Antony, Amirhossein Heidari and Aleksandr Vekovishchev
 
-[Scientific guide](docs/README.md) · [Notebooks](notebooks/README.md) · [Data](data/README.md) · [Results](results/README.md) · [Reproducibility](docs/reproducibility.md)
+[Manuscript](manuscript/README.md) · [Scientific guide](docs/README.md) · [Notebooks](notebooks/README.md) · [Data](data/README.md) · [Results](results/README.md) · [Reproducibility](docs/reproducibility.md)
 
 ## Biological question
 
@@ -77,6 +77,8 @@ Open the [saved outputs](results/README.md) for a read-only review. To reproduce
 
 ## Manuscript and citation
 
-The authors listed above are members of the Second Cycle Degree Programme in Bioinformatics, Department of Pharmacy and Biotechnology, University of Bologna. The group submitted *Weight matrices and support vector machines for signal peptide detection in eukaryotic proteins: a benchmark on a redundancy-reduced dataset* and its supplement as course work on 14 December 2026. The PDFs are outside this repository.
+The authors listed above are members of the Second Cycle Degree Programme in Bioinformatics, Department of Pharmacy and Biotechnology, University of Bologna. The group submitted *Weight matrices and support vector machines for signal peptide detection in eukaryotic proteins: a benchmark on a redundancy-reduced dataset* and its supplement as coursework on 14 December 2026.
+
+[Read the manuscript (PDF)](manuscript/LB2_Group10_manuscript.pdf) · [Supplementary material (PDF)](manuscript/LB2_Group10_supplementary.pdf)
 
 We thank the teaching staff of Laboratory of Bioinformatics II, especially Castrense Savojardo, for guidance on the experimental protocol. To cite the project software, use [CITATION.cff](CITATION.cff) and identify the revision you consulted.
