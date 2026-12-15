@@ -1,0 +1,24 @@
+# Direct dependencies observed in LB2 on Linux x86-64. See docs/reproducibility.md.
+name: LB2
+channels:
+  - conda-forge
+  - bioconda
+  - defaults
+dependencies:
+  - python=3.13.12
+  - pip=26.2.1
+  - ipykernel=7.3.0
+  - ipython=9.17.1
+  - requests=2.34.2
+  - numpy=2.5.3
+  - mmseqs2=18.8cc5c
+  - weblogo=3.7.12
+  - ghostscript=10.04.0
+  - setuptools=80.9.0
+  - pip:
+      - pandas==3.0.6
+      - matplotlib==3.11.2
+      - seaborn==0.13.2
+      - scikit-learn==1.9.1
+      - biopython==1.88
+      - tqdm==4.70.1

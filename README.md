@@ -1,104 +1,82 @@
-# Laboratory of Bioinformatics 2 - Group 10
+# Signal Peptide Prediction in Eukaryotic Proteins
 
-Project on signal-peptide prediction in eukaryotic proteins.
+**Laboratory of Bioinformatics II · Group 10 · University of Bologna · 2026/2027**
 
-The active project notebooks correspond one-to-one with the course parts and use the same identifiers. Supplementary notebooks provide worked examples and feature exploration.
+Hector Eduardo Parga Najera, Fatemeh Bayat, Naveen Antony, Amirhossein Heidari and Aleksandr Vekovishchev
 
-## Repository structure
+[Scientific guide](docs/README.md) · [Notebooks](notebooks/README.md) · [Data](data/README.md) · [Results](results/README.md) · [Reproducibility](docs/reproducibility.md)
 
-```text
-LB2_project_Group_10/
-|-- notebooks/
-|   |-- 02a_data_collection.ipynb
-|   |-- 02b_data_preparation.ipynb
-|   |-- 02c_data_analysis.ipynb
-|   |-- 03_von_heijne_method.ipynb
-|   |-- 04_svm_method.ipynb
-|   |-- 04_feature_exploration.ipynb
-|   |-- 05_benchmarking_and_analysis.ipynb
-|   |-- experiments/
-|   |   |-- 04_svm_22/
-|   |   |-- 04_svm_23_pswm/
-|   |   |-- 04_svm_31/
-|   |   `-- 04_svm_32_pswm/
-|   `-- archive/
-|-- data/
-|   |-- collected/
-|   |-- prepared/
-|   `-- analysis/
-|-- results/
-|   |-- figures/
-|   |   |-- 02c/
-|   |   |-- 03/
-|   |   |-- 04/
-|   |   `-- 05/
-|   `-- tables/
-|       |-- 03/
-|       |-- 04/
-|       `-- 05/
-|-- docs/
-|   |-- 04_feature_candidates.md
-|   `-- notes.txt
-|-- .gitignore
-|-- requirements.txt
-`-- README.md
+## Biological question
+
+Secretory signal peptides (SPs) are short N-terminal sequences that direct newly synthesized proteins into the secretory pathway. Identifying them helps predict where proteins go in the cell. Their hydrophobic core can resemble a transmembrane (TM) helix near the start of a membrane protein, making the two difficult to distinguish.
+
+We compared a von Heijne position-specific weight matrix (PSWM) with a support vector machine (SVM) for **protein-level SP detection**. The final SVM combines 31 sequence descriptors with the best match to a cleavage-site profile learned from training positives. This lets the classifier consider both the local sequence around a potential cleavage site and the broader N-terminal region.
+
+## Main results
+
+Within-class redundancy reduction yielded **10,184 proteins** from UniProtKB/Swiss-Prot. Training included 881 positives and 7,265 negatives. Benchmarking included 221 positives and 1,817 negatives.
+
+| Measure | von Heijne | SVM + PSWM |
+|---|---:|---:|
+| Cross-validation MCC, mean ± SE | 0.667 ± 0.018 | 0.887 ± 0.014 |
+| Benchmark MCC | 0.663 | 0.890 |
+| Benchmark F1 | 0.700 | 0.902 |
+| Benchmark false positives | 69 | 19 |
+| Benchmark false negatives | 65 | 24 |
+
+Both procedures used the same five training folds. Von Heijne used three folds to fit the matrix and one to select a threshold. The SVM used nested selection followed by a four-fold refit. Both methods used the remaining fold for testing. MCC denotes the Matthews correlation coefficient. SE is the sample standard deviation of five fold scores divided by the square root of five.
+
+The SVM made **43 errors**, down from 134 for von Heijne. Negatives with a TM segment starting within the first 90 residues remained difficult. The SVM misclassified 11 of 203 such proteins (5.42%) and 8 of 1,614 other negatives (0.50%). See the [benchmark metrics](results/tables/05/3_2_benchmark_metrics.tsv) and [TM analysis](results/tables/05/4_1_fp_tm_analysis.tsv).
+
+## Workflow
+
+```mermaid
+flowchart TD
+    A["02a · Collect reviewed proteins"] --> B["02b · Cluster by class and assign splits"]
+    B --> C["02c · Describe both splits"]
+    B -->|Training folds| D["03 · Evaluate von Heijne"]
+    B -->|Training folds| E["04 · Evaluate SVM with a PSWM fitted per subset"]
+    D -.->|Scoring method only| E
+    B -->|Training proteins| F["05 · Select and refit final predictors"]
+    E -->|Sequence cache if compatible| F
+    F --> G["05 · Benchmark and analyze errors"]
+    B -->|Benchmark proteins| G
+    D -->|CV summary| G
+    E -->|CV summary| G
 ```
 
-- `notebooks/`: main course notebooks and supplementary examples/exploration.
-- [05 benchmarking and analysis](notebooks/05_benchmarking_and_analysis.ipynb): canonical 32-feature SVM + PSWM workflow executed and checked, with saved final predictors, benchmarking/error analyses and completed interpretations; ready for the professor's review.
-- [04 feature exploration](notebooks/04_feature_exploration.ipynb): training profiles and distributions for the 11 non-composition sequence descriptors, with observations.
-- `notebooks/experiments/`: SVM variants and the [historical 31-feature baseline](notebooks/experiments/04_svm_31/04_svm_31.ipynb), each with separate outputs. Its [benchmark notebook](notebooks/experiments/04_svm_31/05_benchmarking_and_analysis_31.ipynb) preserves the previous 05 execution and predictor.
-- `notebooks/archive/`: archived notebooks.
-- `data/`: positive and negative datasets in TSV and FASTA formats.
-- `data/collected/`: preliminary UniProt datasets.
-- `data/prepared/`: representative sequences and metadata, including split and CV fold assignments.
-- `data/analysis/`: cleavage-site FASTA windows for training and benchmarking.
-- `results/figures/02c/`: exported data-analysis figures.
-- `results/figures/03/`: PSWM, validation-score, precision–recall and CV evaluation PDFs.
-- `results/tables/03/`: per-round CV results and metric summaries in TSV format.
-- `results/figures/04/` and `results/tables/04/`: feature exploration, inner-search, feature-ranking and CV figures, with predictions and feature/metric tables.
-- `results/tables/05/`: final von Heijne and SVM + PSWM predictors, training/selection records, benchmark predictions and metrics, and TM, false-negative and taxonomic analyses. Previous 31-feature files are preserved under `notebooks/experiments/04_svm_31/results/tables/benchmarking/`.
-- `results/figures/05/`: 15 PDFs covering training diagnostics, feature ranking, benchmark evaluation, CV comparison and error analysis. Previous benchmark figures are preserved with the 31-feature baseline.
-- `docs/`: project notes and documentation.
+| Stage | Scientific guide | Notebook | Selected evidence |
+|---|---|---|---|
+| 02a | [Define the two classes](docs/02a_data_collection/README.md) | [Collection](notebooks/02a_data_collection.ipynb) | [Collected sequences and metadata](data/collected/) |
+| 02b | [Reduce redundancy and assign folds](docs/02b_data_preparation/README.md) | [Preparation](notebooks/02b_data_preparation.ipynb) | [Prepared datasets](data/prepared/) |
+| 02c | [Compare sequence and taxonomic profiles](docs/02c_data_analysis/README.md) | [Analysis](notebooks/02c_data_analysis.ipynb) | [Cleavage-site logo](results/figures/02c/4_3_training_cleavage_site_logo.pdf) |
+| 03 | [Estimate a cleavage-site matrix](docs/03_von_heijne/README.md) | [von Heijne](notebooks/03_von_heijne_method.ipynb) | [CV summary](results/tables/03/5_5_cv_summary.tsv) |
+| 04 | [Integrate PSWM scores into nested CV](docs/04_svm/README.md) | [SVM](notebooks/04_svm_method.ipynb) | [CV summary](results/tables/04/6_1_cv_summary.tsv) · [Rankings](results/tables/04/6_2_selected_features.tsv) |
+| 05 | [Fit final models and interpret errors](docs/05_benchmarking/README.md) | [Benchmarking](notebooks/05_benchmarking_and_analysis.ipynb) | [Predictions](results/tables/05/3_1_benchmark_predictions.tsv) · [Confusion matrices](results/figures/05/3_2_benchmark_confusion.pdf) |
 
-The plotting cells save each figure as a PDF, print its path and display it in the notebook. Rerunning a cell updates the corresponding file.
+## What did the PSWM add?
 
-Python dependencies are listed in `requirements.txt`. Part 02b also requires the MMseqs2 command-line tool. Parts 02c and 05 use local WebLogo and requires Ghostscript for PDF and PNG output; its setup cell includes the Conda installation command.
+We expanded a composition and hydropathy baseline with charge, helix propensity, TM tendency and regional descriptors. We then evaluated both feature sets with and without a continuous PSWM score. Each fitting subset supplied its own matrix. The [four experiments](notebooks/experiments/README.md) used the same folds and search rule.
 
-## SVM experiments
+| Features | PSWM | Role | CV MCC | CV F1 |
+|---:|:---:|---|---:|---:|
+| 22 | No | Composition and hydropathy baseline | 0.803 ± 0.014 | 0.824 ± 0.012 |
+| 23 | Yes | Exploratory extension | 0.850 ± 0.010 | 0.866 ± 0.008 |
+| 31 | No | Historical expanded baseline | 0.858 ± 0.010 | 0.873 ± 0.009 |
+| 32 | Yes | **Canonical predictor** | 0.887 ± 0.014 | 0.899 ± 0.012 |
 
-The variants use the same five training folds and fixed 27-candidate search, with k adjusted to the feature count. PSWM is fitted separately within each training subset. Values are mean ± SE across the outer folds. These runs evaluate the prediction procedures. The 32-feature procedure is now canonical in 04; its existing nested-CV outputs are reused without retraining. Final training-only selection and benchmarking are executed in 05. Adoption followed benchmark inspection, so comparisons informing this choice remain exploratory.
+Mean outer-fold MCC increased by 0.047 and 0.029 on the two bases. These are descriptive differences between procedures that each selected their own settings.
 
-| Notebook | Features | MCC | F1 |
-| --- | --- | --- | --- |
-| [22-feature baseline](notebooks/experiments/04_svm_22/04_svm_22.ipynb) | 20 composition + 2 hydropathy | 0.803 ± 0.014 | 0.824 ± 0.012 |
-| [23 features with PSWM](notebooks/experiments/04_svm_23_pswm/04_svm_23_pswm.ipynb) | Baseline + PSWM score | 0.850 ± 0.010 | 0.866 ± 0.008 |
-| [31-feature historical baseline](notebooks/experiments/04_svm_31/04_svm_31.ipynb) | 31 sequence descriptors | 0.858 ± 0.010 | 0.873 ± 0.009 |
-| [32 features with PSWM](notebooks/experiments/04_svm_32_pswm/04_svm_32_pswm.ipynb) | 31 sequence descriptors + PSWM score; canonical in 04 | 0.887 ± 0.014 | 0.899 ± 0.012 |
+## Scope and limitations
 
-## Progress
+The group inspected the 31-feature benchmark before adopting the 32-feature configuration. Benchmark proteins never entered fitting or hyperparameter search, but the comparison that informed this choice remains exploratory. Residual sequence similarity, taxonomic imbalance and overlapping training folds also limit interpretation. See [scientific limitations](docs/limitations.md).
 
-_Last updated: 10 December 2026._
+## Inspect or reproduce
 
-**Current focus: [05 - Benchmarking and analysis of results](notebooks/05_benchmarking_and_analysis.ipynb).** Canonical SVM + PSWM execution, exported results and interpretations are checked; ready for the professor's review. The previous 31-feature execution is archived, with an exploratory comparison in 05 section 6.2.
+Open the [saved outputs](results/README.md) for a read-only review. To reproduce the analysis in a separate working copy, use the [environment specification](environment.yml) and a Jupyter-compatible editor with the kernel working in `notebooks/`. The saved [prepared data](data/prepared/) allow a start at 02c, 03 or 04. Running cells can replace existing files. Read the [reproduction guide](docs/reproducibility.md) before execution.
 
-| Part                                                         | Status      | Results                                                                                                |
-| ------------------------------------------------------------ | ----------- | ------------------------------------------------------------------------------------------------------ |
-| [02a - Data collection](notebooks/02a_data_collection.ipynb) | ✅ Reviewed | 2,957 positive and 20,974 negative proteins collected. |
-| [02b - Data preparation](notebooks/02b_data_preparation.ipynb) | ✅ Reviewed | 1,102 positive and 9,082 negative representatives in four files. Training: 881 positive / 7,265 negative; benchmarking: 221 positive / 1,817 negative. Five training folds assigned. |
-| [02c - Data analysis](notebooks/02c_data_analysis.ipynb) | ✅ Reviewed | Length, SP composition and taxonomy analyses completed, including frequent-species tables and observations. 16 numbered PDF figures exported, including local WebLogo cleavage-site logos for training and benchmarking with a shared axis and improved readability. Training N-terminal composition comparison completed with a 70-residue window. Observations describe shared cleavage-site preferences and upstream hydrophobic patterns in both splits. |
-| [03 - Von Heijne method](notebooks/03_von_heijne_method.ipynb) | ✅ Reviewed | Five-round test results (mean ± SE): MCC 0.667 ± 0.018; F1 0.703 ± 0.016; precision 0.665 ± 0.030; recall 0.751 ± 0.021; accuracy 0.931 ± 0.005. Six figures and two tables saved; observations completed. Final benchmarking reported separately in 05. |
-| [04 - SVM method](notebooks/04_svm_method.ipynb) | 👀 Ready for review | Canonical 32-feature SVM + PSWM; existing five-round nested-CV execution reused: MCC 0.887 ± 0.014; F1 0.899 ± 0.012 (mean ± SE), 8,146 once-held-out predictions. PSWM is fitted within each training subset. The 31-feature baseline is archived separately. Final benchmarking is reported separately in 05. |
-| [05 - Benchmarking and analysis of results](notebooks/05_benchmarking_and_analysis.ipynb) | 👀 Ready for review | Sections 0–6 executed and checked. Benchmark MCC/F1: 0.663/0.700 (von Heijne), 0.890/0.902 (SVM + PSWM); SVM counts: 197 TP, 24 FN, 19 FP, 1,798 TN. Predictors, tables and 15 PDFs saved. TM, false-negative and taxonomic interpretations completed; exploratory comparison with the archived 31-feature baseline included. |
+## Manuscript and citation
 
-<details>
-<summary>Status legend</summary>
+The authors listed above are members of the Second Cycle Degree Programme in Bioinformatics, Department of Pharmacy and Biotechnology, University of Bologna. The group submitted *Weight matrices and support vector machines for signal peptide detection in eukaryotic proteins: a benchmark on a redundancy-reduced dataset* and its supplement as course work on 14 December 2026. The PDFs are outside this repository.
 
-- ⏳ **Pending:** not started.
-- 🚧 **In progress:** work is underway.
-- 👀 **Ready for review:** completed and checked by the group; awaiting the professor's review.
-- ✅ **Reviewed:** reviewed by the professor, with no outstanding corrections.
-
-Parts requiring corrections return to 🚧 **In progress**.
-
-</details>
+We thank the teaching staff of Laboratory of Bioinformatics II, especially Castrense Savojardo, for guidance on the experimental protocol. To cite the project software, use [CITATION.cff](CITATION.cff) and identify the revision you consulted.

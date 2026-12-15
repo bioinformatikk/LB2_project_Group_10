@@ -1,0 +1,17 @@
+cff-version: 1.2.0
+message: "Please cite this University of Bologna academic course project and specify the repository revision used."
+type: software
+title: "Signal Peptide Prediction in Eukaryotic Proteins"
+authors:
+  - family-names: Parga Najera
+    given-names: Hector Eduardo
+  - family-names: Bayat
+    given-names: Fatemeh
+  - family-names: Antony
+    given-names: Naveen
+  - family-names: Heidari
+    given-names: Amirhossein
+  - family-names: Vekovishchev
+    given-names: Aleksandr
+abstract: "Laboratory of Bioinformatics II, Group 10, University of Bologna, 2026/2027. Course project comparing a von Heijne weight matrix with a support vector machine incorporating a training-fitted matrix score."
+repository-code: "https://github.com/bioinformatikk/LB2_project_Group_10"
